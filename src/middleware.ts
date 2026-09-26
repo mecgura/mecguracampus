@@ -8,7 +8,10 @@ export async function middleware(req: NextRequest) {
   const isParent = pathname === "/parent" || pathname.startsWith("/parent/");
   if (!isConsole && !isParent) return NextResponse.next();
 
-  const token = await getToken({ req, secret: process.env.AUTH_SECRET });
+  // HTTPS sites get the `__Secure-` cookie prefix; getToken() must know that,
+  // otherwise it looks up the wrong cookie name (and uses the wrong JWT salt).
+  const secureCookie = req.nextUrl.protocol === "https:" || process.env.VERCEL === "1";
+  const token = await getToken({ req, secret: process.env.AUTH_SECRET, secureCookie });
   const role = (token as { role?: string } | null)?.role;
 
   if (isConsole && (!token || (role !== "super" && role !== "school"))) {
