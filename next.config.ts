@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  ...(process.env.VERCEL ? {} : { output: "standalone" }),
+  // Docker/VPS deploy uses `npm run start`; no standalone output needed.
 };
 
 export default nextConfig;
