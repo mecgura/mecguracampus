@@ -2,6 +2,16 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Docker/VPS deploy uses `npm run start`; no standalone output needed.
+  async headers() {
+    return [
+      {
+        source: "/login",
+        headers: [
+          { key: "Cache-Control", value: "no-store, no-cache, must-revalidate, max-age=0" },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

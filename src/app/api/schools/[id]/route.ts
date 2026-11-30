@@ -45,3 +45,18 @@ export async function PATCH(req: Request, { params }: Ctx) {
   const updated = await db.school.update({ where: { id }, data });
   return Response.json({ school: updated });
 }
+
+/** Super admin: delete a school and all its child records (cascade). */
+export async function DELETE(_req: Request, { params }: Ctx) {
+  const user = await requireUser();
+  if (!user || user.role !== "super") return unauthorized();
+  const { id } = await params;
+
+  const school = await db.school.findUnique({ where: { id } });
+  if (!school) return badRequest("School not found.");
+
+  // Remove users linked to this school first (User.schoolId has no cascade on school side).
+  await db.user.deleteMany({ where: { schoolId: id } });
+  await db.school.delete({ where: { id } });
+  return Response.json({ ok: true });
+}

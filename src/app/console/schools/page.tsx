@@ -46,6 +46,13 @@ export default function SchoolsPage() {
     load();
   }
 
+  async function remove(id: string, schoolName: string) {
+    if (!confirm(`"${schoolName}" school aur uske saare students/data delete karne ka pakka? Ye wapas nahi aa sakta.`)) return;
+    const r = await fetch(`/api/schools/${id}`, { method: "DELETE" });
+    if (r.ok) load();
+    else alert("Delete fail hoya.");
+  }
+
   return (
     <div>
       <div className="mc-top">
@@ -81,7 +88,9 @@ export default function SchoolsPage() {
                       <Link className="btn btn-o btn-sm" href="/console/onboarding">Setup</Link>{" "}
                       <button className="btn btn-o btn-sm" onClick={() => toggle(s.id)} type="button">
                         {s.status === "Off" ? "Activate" : "Suspend"}
-                      </button>
+                      </button>{" "}
+                      <button className="btn btn-sm" style={{ background: "#fee2e2", color: "#dc2626" }}
+                        onClick={() => remove(s.id, s.name)} type="button">Delete</button>
                     </td>
                   </tr>
                 ))}

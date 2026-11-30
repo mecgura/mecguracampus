@@ -44,6 +44,13 @@ export default function StudentsPage() {
     if (r.ok) { setShowAdd(false); setForm({ name: "", class: "", schoolId: form.schoolId, feeMonthly: "3500", phone: "" }); load(); }
   }
 
+  async function remove(id: string, studentName: string) {
+    if (!confirm(`"${studentName}" student delete karne ka pakka?`)) return;
+    const r = await fetch(`/api/students/${id}`, { method: "DELETE" });
+    if (r.ok) load();
+    else alert("Delete fail hoya.");
+  }
+
   return (
     <div>
       <div className="mc-top">
@@ -67,13 +74,15 @@ export default function StudentsPage() {
           <div style={{ overflowX: "auto" }}>
             <table className="tbl">
               <tbody>
-                <tr><th>Student</th><th>Attendance</th><th>Fees</th><th>Parent Contact</th></tr>
+                <tr><th>Student</th><th>Attendance</th><th>Fees</th><th>Parent Contact</th><th>Action</th></tr>
                 {rows.map((s) => (
                   <tr key={s.id}>
                     <td><b>{s.name}</b><br /><span className="small">{s.class} • {s.school.name}</span></td>
                     <td>{s.attendance >= 85 ? <span className="bdg g">{s.attendance}%</span> : s.attendance >= 75 ? <span className="bdg a">{s.attendance}%</span> : <span className="bdg r">{s.attendance}%</span>}</td>
                     <td>{s.feeDue > 0 ? <span className="bdg a">Rs. {s.feeDue.toLocaleString("en-IN")} due</span> : <span className="bdg g">Clear</span>}</td>
                     <td className="small">{s.phone}</td>
+                    <td><button className="btn btn-sm" style={{ background: "#fee2e2", color: "#dc2626" }}
+                      onClick={() => remove(s.id, s.name)} type="button">Delete</button></td>
                   </tr>
                 ))}
               </tbody>
