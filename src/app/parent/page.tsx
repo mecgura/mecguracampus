@@ -205,8 +205,9 @@ export default function ParentHome() {
         </div>
       ) : null}
 
-      <div className="mt" style={{ textAlign: "center" }}>
+      <div className="mt" style={{ textAlign: "center", display: "flex", gap: 8, justifyContent: "center" }}>
         <a className="btn btn-o btn-sm" href="/apps">Get Mobile App</a>
+        <a className="btn btn-o btn-sm" href="/parent/change-password">🔒 Change Password</a>
       </div>
     </div>
   );

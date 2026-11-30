@@ -31,6 +31,7 @@ const NAV: { href: string; label: string; ico: string; super?: boolean; isNew?: 
   { href: "/console/reports", label: "Reports & AI Insights", ico: "📈" },
   { href: "/console/billing", label: "Plans & Billing", ico: "💳", super: true },
   { href: "/console/settings", label: "Settings", ico: "⚙️", super: true },
+  { href: "/console/change-password", label: "Change Password", ico: "🔒" },
 ];
 
 export function ConsoleShell({ user, children }: { user: ConsoleUser; children: React.ReactNode }) {
