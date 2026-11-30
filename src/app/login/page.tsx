@@ -61,11 +61,6 @@ function LoginForm() {
           {loading ? "Signing in…" : "Sign In"}
         </button>
       </form>
-      <div className="alert info mt">
-        Demo accounts — Super: <b>owner@mecguracampus.com / Admin@12345</b>
-        <br />School: <b>school@gnps.com / School@12345</b>
-        <br />Parent: <b>parent.arshdeep@example.com / Parent@12345</b>
-      </div>
     </div>
   );
 }
